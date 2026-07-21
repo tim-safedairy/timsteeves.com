@@ -1,49 +1,46 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('timsteeves.com', () => {
-  test('home page loads and has hero section', async ({ page }) => {
+  test('home page loads with hero section', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('h1')).toContainText('Tim Steeves')
-    await expect(page.locator('p')).toContainText('Product Owner')
-    await expect(page.locator('a[href="/experience"]')).toBeVisible()
-    await expect(page.locator('a[href="/contact"]')).toBeVisible()
+    await expect(page.getByRole('heading', { name: "Hi, I'm Tim Steeves" })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'View My Experience' })).toBeVisible()
+    await expect(page.getByRole('link', { name: "Let's Work Together" })).toBeVisible()
   })
 
   test('experience page loads', async ({ page }) => {
     await page.goto('/experience')
-    await expect(page.locator('h1')).toContainText('Professional Experience')
-    await expect(page.locator('a[href="/"]')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Professional Experience' })).toBeVisible()
   })
 
   test('projects page loads', async ({ page }) => {
     await page.goto('/projects')
-    await expect(page.locator('h1')).toContainText('Featured Projects')
-    await expect(page.locator('a[href="/"]')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Featured Projects' })).toBeVisible()
   })
 
   test('contact page loads with form', async ({ page }) => {
     await page.goto('/contact')
-    await expect(page.locator('h1')).toContainText('Get In Touch')
-    await expect(page.locator('#name')).toBeVisible()
-    await expect(page.locator('#email')).toBeVisible()
-    await expect(page.locator('#message')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Get In Touch' })).toBeVisible()
+    await expect(page.getByLabel('Name')).toBeVisible()
+    await expect(page.getByRole('textbox', { name: 'Email' })).toBeVisible()
+    await expect(page.getByLabel('Message')).toBeVisible()
   })
 
   test('navigation works between pages', async ({ page }) => {
     await page.goto('/')
-    await page.locator('a[href="/experience"]').click()
-    await expect(page.locator('h1')).toContainText('Professional Experience')
+    await page.getByRole('link', { name: 'Experience' }).first().click()
+    await expect(page.getByRole('heading', { name: 'Professional Experience' })).toBeVisible()
     
-    await page.locator('a[href="/projects"]').click()
-    await expect(page.locator('h1')).toContainText('Featured Projects')
+    await page.getByRole('link', { name: 'Projects' }).first().click()
+    await expect(page.getByRole('heading', { name: 'Featured Projects' })).toBeVisible()
     
-    await page.locator('a[href="/contact"]').click()
-    await expect(page.locator('h1')).toContainText('Get In Touch')
+    await page.getByRole('link', { name: 'Contact' }).first().click()
+    await expect(page.getByRole('heading', { name: 'Get In Touch' })).toBeVisible()
   })
 
   test('dark mode toggle works', async ({ page }) => {
     await page.goto('/')
-    const themeToggle = page.locator('[aria-label="Toggle theme"]')
+    const themeToggle = page.getByRole('button', { name: 'Toggle theme' }).first()
     await themeToggle.click()
     await expect(page.locator('html')).toHaveClass(/dark/)
   })

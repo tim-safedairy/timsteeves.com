@@ -12,20 +12,21 @@ Build a custom React-based personal portfolio/resume website for **Tim Steeves**
 
 ### Hero Section
 - **Name:** Tim Steeves
-- **Title:** Product Owner / Principal TPM (Agentic Acceleration)
+- **Title:** Enterprise Software Leader
 - **Location:** Langley, British Columbia, Canada
 - **Tagline:** "Over 20 years combined experience creating momentum in organizations by finding strategic technological opportunities with cross-functional team leadership in design, operations, engineering, and marketing teams."
 - **Contact:** tsteeves@gmail.com | www.linkedin.com/in/timsteeves
 
 ### Top Skills
-- Manager of Managers
 - Program Management
+- Agentic Software Development Lifecycles
 - Cross-functional Team Leadership
 - Strategic Technology Opportunities
 - Complex Software Architectures (Cloud & Self-Hosted)
 - AI-Assisted Software Delivery
 - Zero Trust Endpoint Security
 - Trusted Device Architecture
+- Manager of Managers
 - Secure Remote Access Platforms
 
 ### Professional Journey
